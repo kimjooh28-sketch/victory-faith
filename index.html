@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Victory Faith Church | Connect With Us</title>
+
+    <link rel="stylesheet" href="Style.css">
+
+    <style>
+        #submit-section {
+            display: none !important;
+        }
+
+        #submit-section.show {
+            display: block !important;
+        }
+    </style>
+  
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#A855F7">
+<meta name="mobile-web-app-capable" content="yes">
+
+</head>
+
+<body>
+
+    <header class="header">
+        <h2>VICTORY FAITH CHURCH</h2>
+        <p>THE HOUSE OF CONQUERORS</p>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>FOLLOW TO CONNECT</h1>
+            <p>Follow us on social media and be part of our digital family.</p>
+        </section>
+
+        <section class="welcome-section">
+            <h2>WELCOME TO OUR CHURCH</h2>
+            <p>
+                Connect with Victory Faith Church through our social
+                media platforms. Follow us and stay updated.
+            </p>
+            <span>CONNECT • GROW • BELIEVE</span>
+        </section>
+
+        <section class="social-section">
+
+            <!-- INSTAGRAM 1 -->
+            <div class="social-card">
+                <div class="social-icon">◎</div>
+                <h3>INSTAGRAM</h3>
+                <p>@apostlevincentmkallatz</p>
+
+                <a class="social-link follow-btn"
+                   data-account="instagram1"
+                   href="https://www.instagram.com/apostlevincentmkallatz/"
+                   target="_blank"
+                   rel="noopener">
+                    FOLLOW
+                </a>
+            </div>
+
+            <!-- INSTAGRAM 2 -->
+            <div class="social-card">
+                <div class="social-icon">◎</div>
+                <h3>INSTAGRAM</h3>
+                <p>@born_2_win_ministry</p>
+
+                <a class="social-link follow-btn"
+                   data-account="instagram2"
+                   href="https://www.instagram.com/born_2_win_ministry/"
+                   target="_blank"
+                   rel="noopener">
+                    FOLLOW
+                </a>
+            </div>
+
+            <!-- TIKTOK 1 -->
+            <div class="social-card">
+                <div class="social-icon">♪</div>
+                <h3>TIKTOK</h3>
+                <p>@_b0rn_t0_win</p>
+
+                <a class="social-link follow-btn"
+                   data-account="tiktok1"
+                   href="https://www.tiktok.com/@_b0rn_t0_win"
+                   target="_blank"
+                   rel="noopener">
+                    FOLLOW
+                </a>
+            </div>
+
+            <!-- TIKTOK 2 -->
+            <div class="social-card">
+                <div class="social-icon">♪</div>
+                <h3>TIKTOK</h3>
+                <p>@apostle_vincent1</p>
+
+                <a class="social-link follow-btn"
+                   data-account="tiktok2"
+                   href="https://www.tiktok.com/@apostle_vincent1"
+                   target="_blank"
+                   rel="noopener">
+                    FOLLOW
+                </a>
+            </div>
+
+            <!-- FACEBOOK -->
+            <div class="social-card">
+                <div class="social-icon">f</div>
+                <h3>FACEBOOK</h3>
+                <p>DrVincentMkalla</p>
+
+                <a class="social-link follow-btn"
+                   data-account="facebook1"
+                   href="https://www.facebook.com/DrVincentMkalla/"
+                   target="_blank"
+                   rel="noopener">
+                    FOLLOW
+                </a>
+            </div>
+
+            <!-- YOUTUBE -->
+            <div class="social-card">
+                <div class="social-icon">▶</div>
+                <h3>YOUTUBE</h3>
+                <p>@covenanttv4104</p>
+
+                <a class="social-link follow-btn"
+                   data-account="youtube1"
+                   href="https://youtube.com/@covenanttv4104"
+                   target="_blank"
+                   rel="noopener">
+                    SUBSCRIBE
+                </a>
+            </div>
+
+        </section>
+      
+<!-- CONNECTION PROGRESS -->
+<section class="progress-section" id="progress-section">
+    <h3>YOUR CONNECTION PROGRESS</h3>
+
+    <div class="progress-info">
+        <span id="progress-count">0/6 ACCOUNTS</span>
+        <span id="progress-percent">0%</span>
+    </div>
+
+    <div class="progress-track">
+        <div id="progress-bar"></div>
+    </div>
+
+    <p id="progress-message">
+        Start connecting with us!
+    </p>
+</section>
+
+
+        <!-- CONTINUE SECTION -->
+
+        <section class="submit-section" id="submit-section">
+
+            <h3>ONE MORE STEP!</h3>
+
+            <p id="success-message">
+                Thank you for connecting with us.
+                Press continue to complete your visit.
+            </p>
+
+            <button type="button" id="continue-button">
+                PRESS TO CONTINUE →
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>VICTORY FAITH CHURCH</p>
+        <p>© 2026 Year Of Sacrifies</p>
+    </footer>
+
+    <script>
+
+        const STORAGE_KEY = "vfc_selected_accounts_v2";
+
+        let selectedAccounts = [];
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+
+            selectedAccounts = saved ? JSON.parse(saved) : [];
+
+            if (!Array.isArray(selectedAccounts)) {
+                selectedAccounts = [];
+            }
+
+        } catch (error) {
+            selectedAccounts = [];
+        }
+
+
+        // UPDATE BUTTONS
+
+        function updateAllButtons() {
+
+            document.querySelectorAll(".follow-btn").forEach(function(button) {
+
+                const account = button.dataset.account;
+
+                if (selectedAccounts.includes(account)) {
+
+                    button.textContent =
+                        account.startsWith("youtube")
+                        ? "SUBSCRIBED ✓"
+                        : "FOLLOWED ✓";
+
+                    button.classList.add("selected");
+
+                } else {
+
+                    button.textContent =
+                        account.startsWith("youtube")
+                        ? "SUBSCRIBE"
+                        : "FOLLOW";
+
+                    button.classList.remove("selected");
+
+                }
+
+            });
+
+        }
+
+
+        // SHOW OR HIDE CONTINUE SECTION
+
+        function updateContinueSection() {
+
+            const section = document.getElementById("submit-section");
+
+            if (selectedAccounts.length > 0) {
+
+                section.classList.add("show");
+
+            } else {
+
+                section.classList.remove("show");
+
+            }
+
+        }
+
+
+        // SAVE SELECTION
+      
+function updateProgress() {
+    const count = Math.min(selectedAccounts.length, 6);
+    const percent = Math.round((count / 6) * 100);
+
+    document.getElementById("progress-count").textContent =
+        count + "/6 ACCOUNTS";
+
+    document.getElementById("progress-percent").textContent =
+        percent + "%";
+
+    document.getElementById("progress-bar").style.width =
+        percent + "%";
+
+    let message = "Start connecting with us!";
+
+    if (count === 1) {
+        message = "Great start! Keep going!";
+    } else if (count >= 2 && count <= 3) {
+        message = "You're doing great! Keep connecting!";
+    } else if (count >= 4 && count <= 5) {
+        message = "Almost there! Just a little more!";
+    } else if (count === 6) {
+        message = "Amazing! All accounts selected!";
+    }
+
+    document.getElementById("progress-message").textContent =
+        message;
+}
+
+
+        function selectAccount(account) {
+
+            if (!selectedAccounts.includes(account)) {
+
+                selectedAccounts.push(account);
+
+            }
+
+            try {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(selectedAccounts)
+                );
+
+            } catch (error) {
+
+                console.log("Could not save selection.");
+
+            }
+
+            updateAllButtons();
+            updateContinueSection();
+            updateProgress();
+
+        }
+
+
+        // CONTINUE TO THANK YOU PAGE
+
+        function continueToThankYou() {
+
+            if (selectedAccounts.length === 0) {
+                return;
+            }
+
+            window.location.href = "./thankyou.html";
+
+        }
+
+
+        // INITIAL PAGE SETUP
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+            document.querySelectorAll(".follow-btn").forEach(function(button) {
+
+                button.addEventListener("click", function() {
+
+                    selectAccount(this.dataset.account);
+
+                });
+
+            });
+
+            document.getElementById("continue-button")
+                .addEventListener("click", continueToThankYou);
+
+            updateAllButtons();
+            updateContinueSection();
+            updateProgress();
+
+        });
+
+    </script>
+   
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function(registration) {
+                console.log("Offline support activated:", registration.scope);
+            })
+            .catch(function(error) {
+                console.log("Service Worker failed:", error);
+            });
+    });
+}
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDtxGeYz1UVBYpf2GEu5YV4Ll7ASwnOqFc",
+    authDomain: "admin-dashboard-255b0.firebaseapp.com",
+    projectId: "admin-dashboard-255b0",
+    storageBucket: "admin-dashboard-255b0.firebasestorage.app",
+    messagingSenderId: "442238921408",
+    appId: "1:442238921408:web:f49efa5e9fee26879bdb25",
+    measurementId: "G-JX5PHQ49R4"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.logVisitorEvent = async function(eventType, selectedAccounts = []) {
+    try {
+      await addDoc(collection(db, "visitorEvents"), {
+        eventType: eventType,
+        createdAt: serverTimestamp(),
+        ...(selectedAccounts.length
+          ? { selectedAccounts: selectedAccounts }
+          : {})
+      });
+
+      console.log("Event saved:", eventType);
+    } catch (error) {
+  alert("FIREBASE ERROR: " + error.message);
+  console.error("Firebase error:", error);
+  }
+  };
+
+  window.logVisitorEvent("visit");
+</script>
+
+
+</body>
+</html>
